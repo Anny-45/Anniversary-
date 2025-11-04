@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Special Message</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f3e7ff, #ffeef7, #e3f3ff);
+            background-size: 400% 400%;
+            animation: dreamy 12s ease infinite;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            margin: 0;
+        }
+
+        @keyframes dreamy {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            text-align: center;
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+
+        .scroll-box {
+            width: 60%;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.85);
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-y: auto;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+            font-size: 18px;
+            line-height: 1.7;
+            backdrop-filter: blur(5px);
+            white-space: pre-wrap;
+        }
+
+        #message {
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<h1>💖 Special Message Just for You 💖</h1>
+
+<div class="scroll-box">
+    <p id="message"></p>
+</div>
+
+<script>
+    const text = 
+`Happy 2nd anniversary Praganya ji in advance ❤️
+
+Idk words bohot hai bolne k liye but vo aa hi nhi rahe…
+
+I mean itna time hum dono ko sath me haste hue, ladte hue, pagalpanti dikhate hue 
+kab nikal gaya pata hi nhi chala.
+
+Ik abhi bhi sad ho…  
+Or ab meko reason bhi pata hai.  
+So now ik ki kaise sahi karna hai.
+
+But uk… I just wish ki hum log iss week se happily time spend kar sake.  
+Like iss week to especially.  
+
+And ik that uk…  
+
+But still…  
+I love you endlessly ❤️`;
+
+    let i = 0;
+    function typeEffect() {
+        if (i < text.length) {
+            document.getElementById("message").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeEffect, 40); // typing speed
+        }
+    }
+
+    typeEffect();
+</script>
+
+</body>
+</html>
