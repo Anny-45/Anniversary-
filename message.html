@@ -4,12 +4,18 @@
     <title>Special Message</title>
     <style>
         body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
             background: linear-gradient(135deg, #f3e7ff, #ffeef7, #e3f3ff);
             background-size: 400% 400%;
             animation: dreamy 12s ease infinite;
             font-family: Arial, sans-serif;
-            padding: 30px;
-            margin: 0;
+            text-align: center;
         }
 
         @keyframes dreamy {
@@ -19,27 +25,16 @@
         }
 
         h1 {
-            text-align: center;
             color: #d63384;
+            font-size: 45px;
             margin-bottom: 20px;
         }
 
-        .scroll-box {
-            width: 60%;
-            height: 400px;
-            background: rgba(255, 255, 255, 0.85);
-            margin: auto;
-            padding: 25px;
-            border-radius: 12px;
-            overflow-y: auto;
-            box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
-            font-size: 18px;
-            line-height: 1.7;
-            backdrop-filter: blur(5px);
-            white-space: pre-wrap;
-        }
-
         #message {
+            width: 70%;
+            font-size: 22px;
+            line-height: 1.7;
+            color: #4a004e;
             white-space: pre-wrap;
         }
     </style>
@@ -47,10 +42,7 @@
 <body>
 
 <h1>💖 Special Message Just for You 💖</h1>
-
-<div class="scroll-box">
-    <p id="message"></p>
-</div>
+<p id="message"></p>
 
 <script>
     const text = 
@@ -78,7 +70,7 @@ I love you endlessly ❤️`;
         if (i < text.length) {
             document.getElementById("message").innerHTML += text.charAt(i);
             i++;
-            setTimeout(typeEffect, 40); // typing speed
+            setTimeout(typeEffect, 40); // speed
         }
     }
 
@@ -87,3 +79,4 @@ I love you endlessly ❤️`;
 
 </body>
 </html>
+
