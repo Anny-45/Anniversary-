@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Countdown</title>
+    <title>Anniversary Countdown</title>
     <style>
         body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
             font-family: Arial, sans-serif;
             background: linear-gradient(135deg, #f3e7ff, #ffeef7, #e3f3ff);
             background-size: 400% 400%;
             animation: dreamy 12s ease infinite;
+            color: #4a004e;
             text-align: center;
-            padding-top: 100px;
-            margin: 0;
         }
 
         @keyframes dreamy {
@@ -19,22 +24,24 @@
             100% { background-position: 0% 50%; }
         }
 
-        .box {
-            background: rgba(255, 255, 255, 0.85);
-            display: inline-block;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
-            backdrop-filter: blur(5px);
+        h1 {
+            font-size: 50px;
+            margin: 0;
+        }
+
+        #countdown {
+            font-size: 30px;
+            margin-top: 15px;
+            font-weight: bold;
         }
 
         .loader {
-            margin: 20px auto 0 auto;
+            margin-top: 25px;
             border: 6px solid #f3f3f3;
             border-top: 6px solid #ff007f;
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
+            width: 50px;
+            height: 50px;
             animation: spin 1s linear infinite;
         }
 
@@ -44,29 +51,47 @@
         }
 
         .info {
-            margin-top: 10px;
-            font-size: 15px;
-            color: #444;
+            margin-top: 15px;
+            font-size: 18px;
+            color: #333;
         }
     </style>
 
     <script>
-        // Redirect to message.html after 10 seconds
+        // LIVE COUNTDOWN TO 12 NOVEMBER
+        function updateCountdown() {
+            const targetDate = new Date("Nov 12, 2025 00:00:00").getTime(); 
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("countdown").innerHTML =
+                days + " Days : " + hours + " Hours : " + minutes + " Minutes : " + seconds + " Seconds";
+
+            setTimeout(updateCountdown, 1000);
+        }
+
+        updateCountdown();
+
+        // AUTO REDIRECT AFTER 5 SECONDS
         setTimeout(function () {
             window.location.href = "message.html";
-        }, 10000);
+        }, 5000);
     </script>
-</head>
 
+</head>
 <body>
 
-<div class="box">
-    <h1 id="count">7 Days Left</h1>
-    <p>Your special message will open soon 💖</p>
+    <h1>Anniversary Countdown 💖</h1>
+    <div id="countdown"></div>
 
     <div class="loader"></div>
-    <p class="info">Opening in 10 seconds...</p>
-</div>
+    <p class="info">Opening your special message in 5 seconds...</p>
 
 </body>
 </html>
+
